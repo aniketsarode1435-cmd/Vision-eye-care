@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Shop Eyewear - VisionPlus</title>
+    <meta name="description" content="Browse our extensive collection of eyeglasses, sunglasses, and contact lenses.">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="Shop Eyewear - VisionPlus">
+    <meta property="og:description" content="Premium eyewear for every style.">
+    
+    <!-- Twitter -->
+    <meta name="twitter:title" content="Shop Eyewear - VisionPlus">
+    <meta name="twitter:description" content="Premium eyewear for every style.">
+
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+
+    <!-- Auth Config -->
+    <script type="module" src="./firebase-config.js"></script>
+
+    <style type="text/tailwindcss">
+    @layer theme {
+        :root {
+            --primary-color: #00bac6;
+            --primary-dark: #008f99;
+            --secondary-color: #2d2d2d;
+            --accent-color: #f7a400;
+            --bg-light: #f9f9f9;
+        }
+    }
+
+    @layer base {
+        body {
+            @apply font-sans text-gray-800 antialiased bg-white;
+        }
+    }
+
+    @layer components {
+        .btn {
+            @apply px-6 py-2 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer;
+        }
+        .btn-primary {
+            @apply bg-[var(--primary-color)] text-white hover:bg-[var(--primary-dark)];
+        }
+        .btn-outline {
+            @apply border border-gray-300 text-gray-700 hover:border-[var(--primary-color)] hover:text-[var(--primary-color)] bg-white;
+        }
+        .container-custom {
+            @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+        }
+        .checkbox-custom {
+            @apply w-4 h-4 text-[var(--primary-color)] bg-gray-100 border-gray-300 rounded focus:ring-[var(--primary-color)];
+        }
+    }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+    
+    <!-- App Entry -->
+    <script type="text/babel" src="components/Navbar.js"></script>
+    <script type="text/babel" src="components/ProductList.js"></script>
+    <script type="text/babel" src="components/Footer.js"></script>
+    <script type="text/babel" src="products-app.js"></script>
+</body>
+</html>

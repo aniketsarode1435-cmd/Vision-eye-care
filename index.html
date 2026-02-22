@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>VisionPlus - Modern Eye Care</title>
+    <meta name="description" content="Premium eyewear, sunglasses, and contact lenses.">
+    <meta name="keywords" content="glasses, sunglasses, contact lenses, eye care">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="VisionPlus - Modern Eye Care">
+    <meta property="og:description" content="Discover the perfect look with our premium eyewear collection.">
+    
+    <!-- Twitter -->
+    <meta name="twitter:title" content="VisionPlus - Modern Eye Care">
+    <meta name="twitter:description" content="Discover the perfect look with our premium eyewear collection.">
+
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react@18/umd/react.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://resource.trickle.so/vendor_lib/unpkg/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://resource.trickle.so/vendor_lib/unpkg/lucide-static@0.516.0/font/lucide.css" rel="stylesheet">
+
+    <!-- Auth Config -->
+    <script type="module" src="./firebase-config.js"></script>
+
+    <style type="text/tailwindcss">
+    @layer theme {
+        :root {
+            --primary-color: #00bac6;
+            --primary-dark: #008f99;
+            --secondary-color: #2d2d2d;
+            --accent-color: #f7a400;
+            --bg-light: #f9f9f9;
+        }
+    }
+
+    @layer base {
+        body {
+            @apply font-sans text-gray-800 antialiased bg-white;
+        }
+    }
+
+    @layer components {
+        .btn {
+            @apply px-6 py-2 rounded-lg font-semibold transition-all duration-300 flex items-center justify-center gap-2 cursor-pointer;
+        }
+        .btn-primary {
+            @apply bg-[var(--primary-color)] text-white hover:bg-[var(--primary-dark)];
+        }
+        .btn-outline {
+            @apply border-2 border-[var(--secondary-color)] text-[var(--secondary-color)] hover:bg-[var(--secondary-color)] hover:text-white;
+        }
+        .container-custom {
+            @apply max-w-7xl mx-auto px-4 sm:px-6 lg:px-8;
+        }
+    }
+    </style>
+
+</head>
+<body>
+    <div id="root"></div>
+    
+    <!-- App Entry -->
+    <script type="text/babel" src="components/Navbar.js"></script>
+    <script type="text/babel" src="components/Hero.js"></script>
+    <script type="text/babel" src="components/Categories.js"></script>
+    <script type="text/babel" src="components/ProductGrid.js"></script>
+    <script type="text/babel" src="components/Footer.js"></script>
+    <script type="text/babel" src="app.js"></script>
+</body>
+</html>
